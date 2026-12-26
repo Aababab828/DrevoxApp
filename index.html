@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>DrevoxApp</title>
+<meta name="claude:search" content="Site da DrevoxApp, um serviço de criação de sites. A pessoa escolhe um modelo no catálogo, descreve a ideia do site, vê uma prévia ao vivo e envia o pedido por e-mail. Antes de entrar, a pessoa lê e aceita os termos de uso e a política de privacidade. Visual preto e branco com um símbolo em S cinza fosco. Landing page com formulário de orçamento.">
+<meta name="description" content="A DrevoxApp cria sites. Escolha um modelo, conte sua ideia e envie.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="simbolo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--k:#000;--w:#fff;--g:#8f8f8f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--k);color:var(--w);font:16px/1.6 Sora,system-ui,sans-serif;overflow-x:clip}
+.in{max-width:1240px;margin:auto;padding-inline:max(16px,4vw)}
+h1,h2,h3{font-weight:600;line-height:1.08;letter-spacing:-.025em;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(30px,4vw,44px)}h3{font-size:18px;letter-spacing:-.01em}
+p{margin:0;max-width:60ch}a{color:inherit}
+:focus-visible{outline:3px solid var(--g);outline-offset:3px}
+header{position:sticky;top:0;z-index:5;background:var(--k);border-bottom:1px solid #262626}
+header .in{display:flex;align-items:center;gap:28px;height:68px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:600;font-size:19px;text-decoration:none;margin-right:auto;min-height:44px}
+.logo svg{width:34px;height:34px;fill:var(--g)}
+nav{display:flex;gap:28px}nav a{text-decoration:none;font-size:15px;color:#c9c9c9;line-height:44px}nav a:hover{color:#fff}
+.bt{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 24px;border-radius:4px;border:1px solid var(--w);background:var(--w);color:var(--k);font:600 16px/1.2 Sora,system-ui,sans-serif;text-decoration:none;cursor:pointer;text-align:center}
+.bt:hover{background:#d6d6d6;border-color:#d6d6d6}
+.bt.o{background:none;color:var(--w);border-color:#6b6b6b}.bt.o:hover{border-color:#fff}
+header .bt{min-height:44px;padding:8px 18px;font-size:15px}
+.hero .in{display:grid;grid-template-columns:1fr 1.05fr;align-items:center;min-height:min(660px,calc(100vh - 68px));overflow:hidden}
+.hero p{margin:22px 0 32px;font-size:18px;color:#c9c9c9;max-width:40ch}
+.hero img{display:block;height:auto;max-width:none;width:132%;margin:-12% -16%}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.cat{background:var(--w);color:var(--k);padding-block:clamp(56px,7vw,96px)}
+.cat h2+p,.ideia h2+p{margin-top:14px}
+.cat h2+p{color:#444}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 20px;margin-top:40px;border:0;padding:0}
+.m{position:relative;cursor:pointer;display:block}
+.m input,.op input{position:absolute;opacity:0;width:100%;height:100%;inset:0;margin:0;cursor:pointer}
+.m>svg{display:block;width:100%;height:auto;border-radius:6px;outline:1px solid #c4c4c4}
+.m:hover>svg{outline:2px solid #000}
+.m:has(:checked)>svg{outline:4px solid #000}
+.m:has(:focus-visible)>svg{outline:4px solid var(--g)}
+.m h3{margin:16px 0 4px;display:flex;justify-content:space-between;gap:8px}
+.m p{font-size:14px;line-height:1.5;color:#444}
+.m b{display:none;font-size:13px;font-weight:600;background:#000;color:#fff;border-radius:3px;padding:3px 8px;line-height:1.2;align-self:center}
+.m:has(:checked) b{display:block}
+.cat .bt{margin-top:40px;background:#000;color:#fff;border-color:#000}.cat .bt:hover{background:#333}
+.ideia{padding-block:clamp(56px,7vw,96px)}.ideia h2+p{color:#c9c9c9}
+.duo{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(32px,5vw,72px);margin-top:40px;align-items:start}
+form{display:grid;grid-template-columns:1fr 1fr;gap:22px 16px}.f{grid-column:1/-1}
+label.t,legend{display:block;font-size:15px;font-weight:600;margin-bottom:8px;padding:0}
+small{font-size:14px;font-weight:400;color:#a8a8a8}
+input.x,textarea,select{width:100%;min-height:50px;padding:12px 14px;font:16px/1.4 Sora,system-ui,sans-serif;color:#fff;background:#141414;border:1px solid #5c5c5c;border-radius:4px}
+textarea{min-height:150px;resize:vertical;display:block}
+.x:hover,textarea:hover,select:hover{border-color:#999}::placeholder{color:#8f8f8f;opacity:1}
+[aria-invalid=true]{border:2px solid #fff!important}
+input[type=color]{width:100%;height:50px;padding:5px;background:#141414;border:1px solid #5c5c5c;border-radius:4px;cursor:pointer}
+fieldset{border:0;margin:0;padding:0}
+.op{position:relative;display:inline-flex;align-items:center;min-height:46px;padding:8px 16px;border:1px solid #5c5c5c;border-radius:4px;font-size:15px}
+.op:hover{border-color:#fff}.op:has(:checked){background:#fff;color:#000;border-color:#fff}.op:has(:focus-visible){outline:3px solid var(--g);outline-offset:3px}
+.ops{display:flex;flex-wrap:wrap;gap:8px}
+#av{min-height:1.6em;font-size:15px}
+.pv{position:sticky;top:96px}
+.pv figure{margin:0}.pv #pv>svg{display:block;width:100%;height:auto;border-radius:8px;max-height:calc(100vh - 190px)}
+figcaption{margin-top:14px;font-size:14px;color:#a8a8a8}
+.como{background:var(--g);color:#000;padding-block:clamp(56px,7vw,88px)}
+.como ol{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.como li{border-top:2px solid #000;padding-top:18px}.como h3{font-size:22px;margin-bottom:10px}
+footer{padding-block:48px}footer .in{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center}
+footer a:not(.logo){font-size:15px;overflow-wrap:anywhere;line-height:44px}
+#gate{position:fixed;inset:0;z-index:20;background:#000;overflow-y:auto}
+[hidden]{display:none!important}
+#gate .in{min-height:100%;display:flex;flex-direction:column;padding-block:24px}
+#gate .top{display:flex;justify-content:space-between;align-items:center}
+#gate h1{font-size:clamp(28px,3.6vw,40px);margin-top:20px}#gate h1:focus{outline:none}
+#gate .top+h1+p{margin-top:10px;color:#c9c9c9}
+.docs{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:24px}
+.docs section{display:flex;flex-direction:column;gap:14px}
+.doc{flex:1 1 0;min-height:300px;overflow-y:auto;background:#fff;color:#111;border-radius:6px;padding:24px clamp(18px,2.4vw,32px);font-size:15px}
+.doc h2{font-size:24px;margin-bottom:4px}.doc h3{font-size:16px;margin:22px 0 6px}.doc small{color:#555}.doc a{overflow-wrap:anywhere}
+.ac{width:100%;gap:10px}.ac[aria-pressed=true]{background:#8f8f8f;border-color:#8f8f8f}
+.ac[aria-pressed=true]::before{content:"";width:7px;height:13px;border:solid #000;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-2px,-2px)}
+#gs{margin-top:14px;font-size:15px;color:#c9c9c9;min-height:1.6em}
+.lk{background:none;border:0;padding:0;color:inherit;font:15px/44px Sora,system-ui,sans-serif;text-decoration:underline;cursor:pointer}
+@media(max-width:700px){.docs{grid-template-columns:minmax(0,1fr);gap:28px}.doc{flex:none;height:44vh;min-height:240px}}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.duo{grid-template-columns:minmax(0,1fr)}.pv{position:static}.pv #pv>svg{max-height:none}nav{display:none}}
+@media(max-width:620px){.hero .in{grid-template-columns:minmax(0,1fr);padding-top:44px;min-height:0}.hero img{width:100%;margin:0}.como ol{grid-template-columns:minmax(0,1fr)}.grid{gap:24px 14px}form{grid-template-columns:minmax(0,1fr)}form .bt{width:100%}.m h3{font-size:16px;flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="s" viewBox="-75 -75 150 150"><g transform="rotate(-45)"><path id="h" d="M-42.7-2.2A57.5 57.5 0 0 1 72.2-2.2L42.7-2.2A28 28 0 0 0-13.2-2.2Z"/><use href="#h" transform="rotate(180)"/></g></symbol></svg>
+
+<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gt"><div class="in">
+<div class="top"><span class="logo"><svg aria-hidden="true"><use href="#s"/></svg>DrevoxApp</span><button class="bt o" type="button" id="fechar" hidden>Voltar ao site</button></div>
+<h1 id="gt" tabindex="-1">Antes de entrar, leia e aceite</h1>
+<p id="gp">O site abre quando você concordar com os dois documentos.</p>
+<div class="docs">
+<section><div class="doc" id="d-termos" tabindex="0" role="region" aria-labelledby="ht"><h2 id="ht">Termos de uso</h2><small>Atualizados em dezembro de 2026</small>
+<h3>O que é este site</h3><p>Aqui você conhece os modelos da DrevoxApp, descreve a ideia do seu site e envia um pedido por e-mail.</p>
+<h3>Pedido não é contrato</h3><p>Enviar um pedido é gratuito e não obriga você nem a DrevoxApp a fechar negócio. Páginas, prazo, valor e forma de pagamento só valem depois de combinados por escrito entre as partes.</p>
+<h3>Modelos e prévia</h3><p>As miniaturas e a prévia são ilustrativas. O site final pode ser diferente e segue o que for combinado.</p>
+<h3>O que você envia</h3><p>Informe dados verdadeiros e envie apenas textos, imagens e marcas que você tem o direito de usar. Sua ideia continua sendo sua. Você autoriza a DrevoxApp a usá-la para avaliar o pedido, responder e, se fecharmos negócio, criar o site.</p>
+<h3>O que não aceitamos</h3><p>A DrevoxApp pode recusar pedidos de sites ilegais, fraudulentos, discriminatórios ou que violem direitos de outras pessoas.</p>
+<h3>Marca e conteúdo da DrevoxApp</h3><p>O nome, o símbolo e o layout deste site são da DrevoxApp e não podem ser copiados sem autorização. Os direitos sobre o site criado para você serão definidos no acordo do projeto.</p>
+<h3>Funcionamento do site</h3><p>O site pode ficar fora do ar ou mudar. O envio do pedido depende do seu serviço de e-mail: ele só chega se você confirmar o envio da mensagem.</p>
+<h3>Mudanças e lei aplicável</h3><p>Se estes termos mudarem de forma importante, pediremos o seu aceite de novo. Vale a lei brasileira, e nada aqui reduz os direitos garantidos pelo Código de Defesa do Consumidor.</p>
+<h3>Contato</h3><p><a class="em" href="#"></a></p></div>
+<button class="bt ac" type="button" id="a-termos" aria-pressed="false">Concordo com os termos de uso</button></section>
+<section><div class="doc" id="d-priv" tabindex="0" role="region" aria-labelledby="hp"><h2 id="hp">Política de privacidade</h2><small>Atualizada em dezembro de 2026</small>
+<h3>Quem cuida dos seus dados</h3><p>A DrevoxApp é responsável pelos dados pessoais do seu pedido, conforme a Lei Geral de Proteção de Dados (LGPD, Lei 13.709/2018).</p>
+<h3>Quais dados recebemos</h3><p>Nome, e-mail ou WhatsApp, nome do negócio, descrição da ideia e as preferências que você marcar. Também recebemos o endereço de e-mail usado para enviar o pedido. Não inclua senhas, documentos ou dados de cartão.</p>
+<h3>Quando recebemos</h3><p>O que você digita fica no seu navegador. Os dados só chegam à DrevoxApp quando você envia a mensagem pelo seu e-mail.</p>
+<h3>Para que usamos</h3><p>Para avaliar o pedido, responder, montar a proposta e, se fecharmos negócio, criar o site. A base legal são os procedimentos preliminares e a execução de contrato, a seu pedido (art. 7º, V, da LGPD). Não vendemos seus dados.</p>
+<h3>Com quem os dados passam</h3><p>Os pedidos chegam em uma conta do Gmail, do Google, e passam pelo provedor de e-mail que você usar. As letras do site são carregadas do Google Fonts, que recebe dados técnicos como o seu endereço IP. A hospedagem do site também pode registrar dados técnicos de acesso. Esses serviços podem guardar dados fora do Brasil.</p>
+<h3>O que fica no seu navegador</h3><p>Guardamos no seu aparelho apenas o registro de que você aceitou estes documentos, para não perguntar a cada visita. A DrevoxApp não usa cookies de publicidade.</p>
+<h3>Por quanto tempo</h3><p>Mantemos o pedido enquanto for necessário para responder, realizar o projeto e cumprir obrigações legais. Depois disso, ele é apagado.</p>
+<h3>Seus direitos</h3><p>Você pode pedir confirmação, acesso, correção, portabilidade ou exclusão dos seus dados, e saber com quem foram compartilhados. Se não ficar satisfeito com a resposta, pode procurar a Autoridade Nacional de Proteção de Dados (ANPD).</p>
+<h3>Menores de idade</h3><p>Menores de 18 anos devem enviar pedidos com a participação de um responsável.</p>
+<h3>Contato</h3><p>Para qualquer assunto de privacidade: <a class="em" href="#"></a></p></div>
+<button class="bt ac" type="button" id="a-priv" aria-pressed="false">Concordo com a política de privacidade</button></section>
+</div><p id="gs" role="status"></p></div></div>
+
+<header><div class="in"><a class="logo" href="#inicio"><svg aria-hidden="true"><use href="#s"/></svg>DrevoxApp</a>
+<nav aria-label="Principal"><a href="#catalogo">Catálogo</a><a href="#ideia">Sua ideia</a><a href="#como">Como funciona</a></nav>
+<a class="bt" href="#ideia">Pedir um site</a></div></header>
+
+<main id="inicio">
+<section class="hero"><div class="in"><div><h1>A DrevoxApp cria o site que você tem em mente</h1>
+<p>Escolha um modelo no catálogo, conte sua ideia e envie o pedido por e-mail.</p>
+<div class="row"><a class="bt" href="#catalogo">Ver o catálogo</a><a class="bt o" href="#ideia">Contar minha ideia</a></div></div>
+<img src="simbolo.png" width="1024" height="1024" alt="Símbolo da DrevoxApp em cinza fosco"></div></section>
+
+<section class="cat" id="catalogo"><div class="in"><h2 id="hc">Escolha o tipo de site</h2>
+<p>O modelo é só o ponto de partida. Cores, textos e páginas são feitos para você.</p>
+<div class="grid" id="grid" role="radiogroup" aria-labelledby="hc"></div>
+<a class="bt" href="#ideia">Continuar com este modelo</a></div></section>
+
+<section class="ideia" id="ideia"><div class="in"><h2>Conte sua ideia</h2>
+<p>A prévia muda conforme você preenche.</p>
+<div class="duo"><form id="form" novalidate>
+<div><label class="t" for="nome">Seu nome</label><input class="x" id="nome" autocomplete="name" maxlength="80" required></div>
+<div><label class="t" for="contato">E-mail ou WhatsApp</label><input class="x" id="contato" maxlength="100" required></div>
+<div class="f"><label class="t" for="marca">Nome do site ou negócio</label><input class="x" id="marca" maxlength="60" placeholder="Ex.: Padaria Aurora"></div>
+<div class="f"><label class="t" for="desc">Qual é a sua ideia?</label><textarea id="desc" maxlength="1500" required placeholder="O que o site precisa mostrar, para quem ele é e o que a pessoa deve conseguir fazer nele."></textarea></div>
+<fieldset><legend>Fundo</legend><div class="ops"><label class="op"><input type="radio" name="fundo" id="claro" value="Claro" checked>Claro</label><label class="op"><input type="radio" name="fundo" id="escuro" value="Escuro">Escuro</label></div></fieldset>
+<div><label class="t" for="cor">Cor principal</label><input type="color" id="cor" value="#8f8f8f"></div>
+<fieldset class="f"><legend>O que não pode faltar</legend><div class="ops" id="rec"></div></fieldset>
+<div><label class="t" for="prazo">Para quando?</label><select id="prazo"><option>Sem pressa</option><option>Neste mês</option><option>Nos próximos 3 meses</option><option>O quanto antes</option></select></div>
+<div><label class="t" for="ref">Site de referência <small>(opcional)</small></label><input class="x" id="ref" maxlength="200" placeholder="Um site que você gosta"></div>
+<div class="f row"><a class="bt" id="gmail" target="_blank" rel="noopener" href="#ideia">Enviar pelo Gmail</a><a class="bt o" id="mail" href="#ideia">Usar outro e-mail</a><button class="bt o" type="button" id="copiar">Copiar pedido</button></div>
+<p class="f" id="av" role="status">O pedido abre pronto no seu e-mail. É só apertar enviar.</p>
+</form>
+<div class="pv"><figure><div id="pv"></div><figcaption id="cap"></figcaption></figure></div>
+</div></div></section>
+
+<section class="como" id="como"><div class="in"><h2>Do pedido ao site no ar</h2><ol>
+<li><h3>Você envia a ideia</h3><p>O pedido chega por e-mail com o modelo, as cores e tudo o que você escreveu.</p></li>
+<li><h3>Combinamos os detalhes</h3><p>A DrevoxApp responde no contato que você deixou para acertar páginas, prazo e valor.</p></li>
+<li><h3>Você aprova, o site entra no ar</h3><p>Você vê o site antes da publicação e pede os ajustes que faltarem.</p></li></ol></div></section>
+</main>
+<footer><div class="in"><a class="logo" href="#inicio"><svg aria-hidden="true"><use href="#s"/></svg>DrevoxApp</a><button class="lk" type="button" data-doc="termos">Termos de uso</button><button class="lk" type="button" data-doc="priv">Política de privacidade</button><a id="fm" href="#ideia"></a></div></footer>
+
+<script>{
+// E-mail que recebe os pedidos. Troque aqui se mudar.
+const EMAIL='drevoxapp01@gmail.com';
+const $=i=>document.getElementById(i),esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const TIPOS=[
+['pagina','Página única','Tudo em uma página, para divulgar um produto ou serviço.'],
+['empresa','Site de empresa','Quem você é, o que faz e como falar com você.'],
+['loja','Loja virtual','Vitrine de produtos com carrinho de compras.'],
+['cardapio','Cardápio','Pratos, preços e pedido pelo celular.'],
+['portfolio','Portfólio','Seus trabalhos em destaque, com pouca coisa em volta.'],
+['agenda','Agendamento','O cliente escolhe o dia e o horário sozinho.'],
+['blog','Blog ou notícias','Textos organizados por assunto e data.'],
+['outra','Outra ideia','Não achou o seu? Descreva e partimos do zero.']];
+const REC=[['whats','Botão do WhatsApp'],['galeria','Galeria de fotos'],['mapa','Mapa'],['formulario','Formulário'],['idiomas','Mais de um idioma']];
+// desenha a miniatura de um site
+function arte(t,nome,esc_,cor,rec=[]){
+ const bg=esc_?'#151515':'#fff',ink=esc_?'#fff':'#111',a=esc_?'#3a3a3a':'#dcdcdc',b=esc_?'#5a5a5a':'#b5b5b5';
+ const r=(x,y,w,h,f=a,q=2)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${q}" fill="${f}"/>`;
+ const T=(x,y,s,z=12,f=ink)=>`<text x="${x}" y="${y}" font-size="${z}" font-weight="600" fill="${f}" font-family="Sora,sans-serif">${s}</text>`;
+ const R=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+ const foto=(x,y,w,h)=>`<svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="0 0 100 70" preserveAspectRatio="xMidYMid slice"><path fill="${a}" d="M-99-99h299v299h-299z"/><circle cx="${w<h?58:72}" cy="${w>h*2?32:20}" r="${w>h*2?5:8}" fill="${bg}"/><path fill="${b}" d="M-60 90 30 28 62 58 78 44 160 110V200H-60Z"/></svg>`;
+ const n=esc(nome.length>22?nome.slice(0,21)+'…':nome);
+ let o=T(16,25,n,11)+R(3,i=>r(218+i*30,18,20,4,b));
+ o+={
+ pagina:()=>r(0,38,320,106,cor,0)+r(20,62,150,12,bg)+r(20,80,110,12,bg)+r(20,106,58,18,bg,3)+foto(200,54,100,90)+R(3,i=>r(20+i*98,160,84,6,ink)+r(20+i*98,173,72,4)+r(20+i*98,182,60,4)),
+ empresa:()=>foto(0,38,320,84)+r(20,100,150,44,bg)+r(30,112,110,8,ink)+r(30,127,80,5,b)+R(3,i=>r(20+i*98,156,84,34)+r(20+i*98,196,56,5,ink)),
+ loja:()=>r(0,38,320,24,cor,0)+R(8,i=>{const x=16+i%4*74,y=74+(i>>2)*68;return foto(x,y,66,44)+r(x,y+49,42,4,ink)+r(x,y+57,24,4,b)}),
+ cardapio:()=>foto(16,40,110,164)+R(5,i=>r(144,46+i*32,86,6,ink)+r(144,57+i*32,110,4)+r(276,46+i*32,28,8,cor)),
+ portfolio:()=>foto(16,40,180,102)+foto(204,40,100,64)+r(204,112,100,92,cor)+foto(16,150,86,54)+foto(110,150,86,54),
+ agenda:()=>r(16,46,92,10,ink)+r(16,62,76,5,b)+r(16,184,92,20,cor,3)+R(4,i=>r(16,82+i*23,92,17,a,3))+R(35,i=>r(128+i%7*26,46+(i/7|0)*32,20,26,i==17?cor:i%7==0?bg:a,3)),
+ blog:()=>foto(16,40,288,74)+r(16,122,200,9,ink)+r(16,137,150,5,b)+R(3,i=>r(16+i*98,156,40,5,cor)+r(16+i*98,167,88,6,ink)+r(16+i*98,179,80,4)+r(16+i*98,188,66,4)),
+ outra:()=>`<rect x="16" y="42" width="288" height="162" rx="4" fill="none" stroke="${b}" stroke-width="2" stroke-dasharray="7 6"/>`+r(156,99,8,48,ink,0)+r(136,119,48,8,ink,0)
+ }[t]();
+ let h=220;
+ if(rec.includes('idiomas'))o+=T(180,25,'PT  EN',8,b);
+ const bloco={galeria:()=>[R(4,i=>foto(16+i*74,h,66,44)),56],
+ mapa:()=>[r(16,h,288,52)+`<path d="M16 ${h+34} 120 ${h+12} 304 ${h+40}M90 ${h}v52M220 ${h}l-20 52" stroke="${bg}" stroke-width="4" fill="none"/><circle cx="166" cy="${h+22}" r="7" fill="${ink}"/>`,64],
+ formulario:()=>[r(16,h,140,16)+r(164,h,140,16)+r(16,h+22,288,16)+r(16,h+44,70,16,cor,3),72]};
+ for(const k in bloco)if(rec.includes(k)){const[s,d]=bloco[k]();o+=s;h+=d}
+ if(rec.includes('whats'))o+=`<circle cx="298" cy="${h-22}" r="14" fill="${ink}"/><path transform="translate(290 ${h-30})" fill="${bg}" d="M8 1a7 7 0 0 0-6 10.500L1 15l3.600-1A7 7 0 1 0 8 1Z"/>`;
+ return `<svg viewBox="0 0 320 ${h}" preserveAspectRatio="xMinYMin meet" role="img" aria-label="Exemplo de layout"><path fill="${bg}" d="M0 0h320v${h}H0z"/>${o}</svg>`}
+$('grid').innerHTML=TIPOS.map(([k,n,d],i)=>`<label class="m">${arte(k,n,false,'#111')}<h3>${n}<b>Escolhido</b></h3><p>${d}</p><input type="radio" name="tipo" id="t-${k}" value="${k}" aria-label="${n}"${i?'':' checked'}></label>`).join('');
+$('rec').innerHTML=REC.map(([k,n])=>`<label class="op"><input type="checkbox" name="rec" id="r-${k}" value="${k}">${n}</label>`).join('');
+const AV=$('av').textContent;
+const v=i=>$(i).value.trim(),sel=q=>[...document.querySelectorAll(`[name=${q}]:checked`)].map(e=>e.value);
+const tipo=()=>TIPOS.find(t=>t[0]===sel('tipo')[0]);
+const assunto=()=>`Pedido de site: ${v('marca')||tipo()[1]}`;
+const texto=()=>[`Nome: ${v('nome')}`,`Contato: ${v('contato')}`,`Site ou negócio: ${v('marca')||'(não informado)'}`,`Modelo: ${tipo()[1]}`,`Fundo: ${sel('fundo')[0]}`,`Cor principal: ${v('cor')}`,`Não pode faltar: ${sel('rec').map(k=>REC.find(r=>r[0]===k)[1]).join(', ')||'(nada marcado)'}`,`Prazo: ${v('prazo')}`,`Referência: ${v('ref')||'(nenhuma)'}`,'','Ideia:',v('desc')].join('\r\n');
+function up(){
+ $('pv').innerHTML=arte(tipo()[0],v('marca')||'Seu site',sel('fundo')[0]==='Escuro',v('cor'),sel('rec'));
+ $('cap').textContent=`Prévia ilustrativa: ${tipo()[1]}. O layout final é desenhado para você.`;
+ const s=encodeURIComponent(assunto()),b=encodeURIComponent(texto());
+ $('gmail').href=`https://mail.google.com/mail/?view=cm&fs=1&to=${EMAIL}&su=${s}&body=${b}`;
+ $('mail').href=`mailto:${EMAIL}?subject=${s}&body=${b}`}
+function ok(){
+ const f=['nome','contato','desc'].filter(i=>{const m=!v(i);$(i).setAttribute('aria-invalid',m);return m});
+ if(!f.length)return true;
+ $('av').textContent='Falta preencher: '+f.map(i=>({nome:'seu nome',contato:'e-mail ou WhatsApp',desc:'a sua ideia'})[i]).join(', ')+'.';
+ $(f[0]).focus();return false}
+document.addEventListener('input',e=>{if(e.target.value.trim())e.target.removeAttribute('aria-invalid');if(!document.querySelector('[aria-invalid=true]'))$('av').textContent=AV;up()});
+$('form').addEventListener('submit',e=>e.preventDefault());
+for(const i of['gmail','mail'])$(i).addEventListener('click',e=>{if(!ok())return e.preventDefault();$('av').textContent=`Confira a mensagem no seu e-mail e aperte enviar. Se nada abriu, copie o pedido e mande para ${EMAIL}.`});
+$('copiar').addEventListener('click',async()=>{if(!ok())return;try{await navigator.clipboard.writeText(texto());$('av').textContent=`Pedido copiado. Cole em um e-mail para ${EMAIL}.`}catch{$('av').textContent='Não foi possível copiar neste navegador. Use um dos botões de e-mail.'}});
+for(const e of[$('fm'),...document.querySelectorAll('.em')]){e.textContent=EMAIL;e.href='mailto:'+EMAIL}
+// aceite dos termos: mude o número da CHAVE para pedir o aceite de novo a todos
+const CHAVE='drevox-aceite-1',AC=['a-termos','a-priv'];
+const fundo=x=>{for(const e of document.querySelectorAll('header,main,footer'))e.inert=x;document.documentElement.style.overflow=x?'hidden':''};
+let volta;
+function abre(){$('gate').hidden=false;fundo(true)}
+function fecha(){$('gate').hidden=true;fundo(false);if(volta)volta.focus()}
+function leitura(){$('gt').textContent='Termos e privacidade';$('gp').textContent='Você já concordou com os dois documentos.';$('gs').textContent='';for(const i of AC)$(i).hidden=true;$('fechar').hidden=false}
+let aceito=false;try{aceito=!!localStorage.getItem(CHAVE)}catch{}
+if(aceito){leitura();$('gate').hidden=true}else{abre();$('gt').focus({preventScroll:true})}
+for(const i of AC)$(i).addEventListener('click',()=>{
+ $(i).setAttribute('aria-pressed',$(i).getAttribute('aria-pressed')!=='true');
+ const falta=AC.filter(k=>$(k).getAttribute('aria-pressed')!=='true');
+ if(falta.length){$('gs').textContent=falta.length>1?'':'Falta concordar com '+(falta[0]==='a-priv'?'a política de privacidade.':'os termos de uso.');return}
+ try{localStorage.setItem(CHAVE,new Date().toISOString())}catch{}
+ fecha();leitura()});
+$('fechar').addEventListener('click',fecha);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('gate').hidden&&!$('fechar').hidden)fecha()});
+for(const b of document.querySelectorAll('[data-doc]'))b.addEventListener('click',()=>{volta=b;abre();$('d-'+b.dataset.doc).scrollTop=0;$('d-'+b.dataset.doc).focus();$('d-'+b.dataset.doc).scrollIntoView({block:'start'})});
+up();
+}</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body></html>
